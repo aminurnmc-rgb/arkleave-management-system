@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ark VAT & TAX Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* Security: Disable selection and long-press menus */
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        font-family: 'Arial Narrow', Arial, sans-serif;
+      }
+      input, textarea {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #d1e7dd;
+        border-radius: 10px;
+      }
+      
+      @media print {
+        body * { visibility: hidden !important; }
+        #pdf-export-container, #pdf-export-container * { visibility: visible !important; }
+        #pdf-export-container {
+          position: absolute !important; left: 0 !important; top: 0 !important;
+          width: 100% !important; display: block !important; background: white !important;
+        }
+        .no-print { display: none !important; }
+      }
+      #pdf-export-container { display: none; }
+
+      /* Android Navigation Fix */
+      .safe-area-inset-bottom {
+        padding-bottom: env(safe-area-inset-bottom, 24px);
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[#f0f9f4] text-gray-900 overflow-x-hidden">
+    <div id="root"></div>
+    <div id="pdf-export-container"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

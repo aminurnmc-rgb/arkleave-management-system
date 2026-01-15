@@ -1,0 +1,7 @@
+{
+  "name": "Ark VAT & TAX Master",
+  "description": "Professional multi-company VAT and TAX calculation suite with master rate charts, history tracking, and secure authentication.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
